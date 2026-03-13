@@ -1,0 +1,40 @@
+services:
+  blog-api:
+    build:
+      context: ./blog-api
+      dockerfile: Dockerfile
+    ports:
+      - "511:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mariadb://192.168.45.128:3306/blog
+      SPRING_DATASOURCE_USERNAME: bloguser
+      SPRING_DATASOURCE_PASSWORD: blogpass
+    volumes:
+      - uploads_data:/app/uploads
+
+  blog-frontend:
+    build:
+      context: ./blog-frontend
+      dockerfile: Dockerfile
+    ports:
+      - "512:3000"
+    depends_on:
+      - blog-api
+    environment:
+      NODE_ENV: production
+      NEXT_PUBLIC_API_URL: http://blog-api:8080
+
+  blog-admin:
+    build:
+      context: ./blog-admin
+      dockerfile: Dockerfile
+    ports:
+      - "513:3001"
+    depends_on:
+      - blog-api
+    environment:
+      NODE_ENV: production
+      NUXT_PUBLIC_API_URL: http://localhost:511
+
+volumes:
+  uploads_data:

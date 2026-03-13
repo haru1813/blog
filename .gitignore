@@ -1,0 +1,46 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+.next/
+.nuxt/
+.output/
+dist/
+build/
+out/
+
+# Java/Gradle
+blog-api/.gradle/
+blog-api/build/
+*.jar
+*.war
+*.class
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Docker volumes
+mariadb_data/
+
+# Backup
+backup.sql
+
+# Logs
+*.log
+logs/
